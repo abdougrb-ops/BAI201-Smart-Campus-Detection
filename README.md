@@ -52,6 +52,16 @@ model = YOLO("results/best_model.pt")
 model.predict("campus_photos/campus_08_whiteboard.jpg", conf=0.55, imgsz=384, save=True)
 ```
 
+## Live camera
+
+```bash
+python scripts/live_camera.py              # default webcam (try --camera 1 for another camera)
+python scripts/live_camera.py --conf 0.35  # lower threshold: finds more objects, more false alarms
+```
+
+Boxes, confidence, per-class counts and FPS are drawn on the feed. Keys: `q` quits, `s` saves a snapshot, `+`/`-` change the threshold.
+Frames are processed in memory only and nothing is saved unless you press `s`.
+
 ## Data sources and licences
 
 - Objects365 v2 (Shao et al., 2019). Annotations are CC BY 4.0; each photo's copyright stays with its owner. They are used here for non-commercial academic work.

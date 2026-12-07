@@ -12,3 +12,4 @@ runs/*/weights/
 __pycache__/
 ~$*
 _removed_campus_photos/
+results/live_snapshots/
