@@ -97,8 +97,8 @@ children.push(
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 200 }, children: [run("AI-Based Smart Campus Detection System", { size: 32 })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 900 }, children: [run("Theme 1: Campus Infrastructure Detection (fire extinguisher, whiteboard, projector)", { size: 26, italics: true })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 120 }, children: [run("Technical Report", { size: 26, bold: true })] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 120 }, children: [run("Group members: [Name 1 – ID], [Name 2 – ID], [Name 3 – ID], [Name 4 – ID]", { size: 24 })] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 120 }, children: [run("Instructor: [Instructor name]", { size: 24 })] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 120 }, children: [run("Group members: Abderrahmane Gherbaoui (20240005995), Thaer Othman (20250007014), Mehdi Guidoum (20250007423)", { size: 24 })] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 120 }, children: [run("Instructor: Dr. Najla Al Futaisi", { size: 24 })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 120 }, children: [run("Submission date: 12 December 2026", { size: 24 })] }),
   new Paragraph({ children: [new PageBreak()] }),
 );
