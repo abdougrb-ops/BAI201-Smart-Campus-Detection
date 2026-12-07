@@ -58,7 +58,7 @@ module.exports = {
     "United Arab Emirates. (2021). *Federal Decree-Law No. 45 of 2021 regarding the protection of personal data*. https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws",
   ],
   appendix: [
-    "All files are in the project folder BAI201_Project (submit it as a zip or upload it to a shared drive / GitHub and put the link here: [repository link]).",
+    "All code, the annotated dataset, the trained model and the results are in the public GitHub repository https://github.com/abdougrb-ops/BAI201-Smart-Campus-Detection (also submitted as a zip). Its README explains how to rerun every step.",
     "• BAI201_SmartCampus_Detection.ipynb: Google Colab notebook that runs the whole pipeline end to end.",
     "• scripts/build_dataset.py and scripts/httpzip.py: filter Objects365 boxes, select images and fetch them from the remote ZIP mirror, un-letterbox, remove near-duplicates, write YOLO labels and make the per-class 70/15/15 split.",
     "• scripts/add_whiteboards.py: the whiteboard top-up after the label check (Section 3.2, Step 4).",
