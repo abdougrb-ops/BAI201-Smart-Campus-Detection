@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111">
+<title>Smart Campus Detector</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #111; color: #eee; font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  #stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  video, #photo { position: absolute; max-width: 100%; max-height: 100%; }
+  #overlay { position: absolute; pointer-events: none; }
+  #hud { position: fixed; top: env(safe-area-inset-top, 0); left: 0; right: 0; padding: 10px 12px; display: flex; gap: 8px; flex-wrap: wrap;
+         background: linear-gradient(#000c, #0000); font-weight: 600; }
+  .chip { padding: 4px 10px; border-radius: 999px; background: #0008; border: 1px solid #fff3; white-space: nowrap; }
+  .ext { border-color: #d62728; } .wb { border-color: #1f77b4; } .prj { border-color: #2ca02c; }
+  #bar { position: fixed; bottom: 0; left: 0; right: 0; padding: 12px 12px calc(12px + env(safe-area-inset-bottom, 0));
+         display: flex; gap: 10px; align-items: center; background: linear-gradient(#0000, #000d); }
+  button, label.btn { appearance: none; border: 0; border-radius: 12px; padding: 12px 14px; font: inherit; font-weight: 600; color: #111; background: #f2f2f2; }
+  button:disabled { opacity: .5; }
+  #thr { flex: 1; min-width: 80px; accent-color: #f2f2f2; }
+  #thrv { min-width: 2.6em; text-align: right; font-variant-numeric: tabular-nums; }
+  #msg { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px; text-align: center; background: #111; }
+  #msg h1 { font-size: 22px; margin: 0; }
+  #msg p { margin: 0; color: #bbb; max-width: 30em; }
+  progress { width: min(320px, 80vw); }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <video id="video" playsinline muted></video>
+  <img id="photo" class="hidden" alt="">
+  <canvas id="overlay"></canvas>
+</div>
+<div id="hud" class="hidden">
+  <span class="chip ext" id="c0">extinguisher 0</span>
+  <span class="chip wb" id="c1">whiteboard 0</span>
+  <span class="chip prj" id="c2">projector 0</span>
+  <span class="chip" id="fps">– fps</span>
+</div>
+<div id="bar" class="hidden">
+  <button id="flip" title="Switch camera">⟲</button>
+  <label class="btn" for="file">Photo</label>
+  <input id="file" type="file" accept="image/*" class="hidden">
+  <input id="thr" type="range" min="0.05" max="0.95" step="0.05" value="0.45" aria-label="Confidence threshold">
+  <span id="thrv">0.45</span>
+</div>
+<div id="msg">
+  <h1>Smart Campus Detector</h1>
+  <p>Finds fire extinguishers, whiteboards and projectors with the camera. The AI runs on this phone: the video is never uploaded.</p>
+  <progress id="prog" max="1" value="0" class="hidden"></progress>
+  <p id="status">The model is about 12 MB and is downloaded once.</p>
+  <button id="start">Start camera</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+<script>
+const NAMES = ["fire_extinguisher", "whiteboard", "projector"];
+const SHORT = ["extinguisher", "whiteboard", "projector"];
+const COL = ["#d62728", "#1f77b4", "#2ca02c"];
+const S = 384, IOU = 0.7;
+let session, conf = 0.45, facing = "environment", stream = null, running = false, busy = false, fps = 0, last = performance.now();
+const $ = (id) => document.getElementById(id);
+const video = $("video"), overlay = $("overlay"), octx = overlay.getContext("2d");
+const inCv = document.createElement("canvas"); inCv.width = inCv.height = S;
+const ictx = inCv.getContext("2d", { willReadFrequently: true });
+
+$("thr").oninput = (e) => { conf = +e.target.value; $("thrv").textContent = conf.toFixed(2); if (!running) redrawPhoto(); };
+
+async function fetchModel(url) {
+  const r = await fetch(url); const total = +r.headers.get("content-length") || 12200000;
+  const reader = r.body.getReader(); const chunks = []; let got = 0; $("prog").classList.remove("hidden");
+  for (;;) { const { done, value } = await reader.read(); if (done) break; chunks.push(value); got += value.length; $("prog").value = got / total;
+    $("status").textContent = `Downloading model… ${(got / 1e6).toFixed(0)} / ${(total / 1e6).toFixed(0)} MB`; }
+  const buf = new Uint8Array(got); let o = 0; for (const c of chunks) { buf.set(c, o); o += c.length; } return buf;
+}
+
+async function loadModel() {
+  if (session) return;
+  ort.env.wasm.numThreads = Math.min(4, navigator.hardwareConcurrency || 1);
+  const bytes = await fetchModel("model.onnx");
+  $("status").textContent = "Preparing the model…";
+  const eps = ("gpu" in navigator) ? ["webgpu", "wasm"] : ["wasm"];
+  try { session = await ort.InferenceSession.create(bytes, { executionProviders: eps }); }
+  catch (e) { session = await ort.InferenceSession.create(bytes, { executionProviders: ["wasm"] }); }
+}
+
+// letterbox source (video or image) into 384x384, return tensor + mapping back to source pixels
+function preprocess(src, sw, sh) {
+  const r = S / Math.max(sw, sh), nw = Math.round(sw * r), nh = Math.round(sh * r);
+  const dx = Math.floor((S - nw) / 2), dy = Math.floor((S - nh) / 2);
+  ictx.fillStyle = "rgb(114,114,114)"; ictx.fillRect(0, 0, S, S); ictx.drawImage(src, dx, dy, nw, nh);
+  const d = ictx.getImageData(0, 0, S, S).data, n = S * S, f = new Float32Array(3 * n);
+  for (let i = 0; i < n; i++) { f[i] = d[4 * i] / 255; f[n + i] = d[4 * i + 1] / 255; f[2 * n + i] = d[4 * i + 2] / 255; }
+  return { tensor: new ort.Tensor("float32", f, [1, 3, S, S]), r, dx, dy };
+}
+
+function iou(a, b) {
+  const x1 = Math.max(a[0], b[0]), y1 = Math.max(a[1], b[1]), x2 = Math.min(a[2], b[2]), y2 = Math.min(a[3], b[3]);
+  const i = Math.max(0, x2 - x1) * Math.max(0, y2 - y1);
+  return i / ((a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - i + 1e-9);
+}
+
+// output0: [1, 7, 3024] = cx, cy, w, h, then one score per class
+function postprocess(out, m) {
+  const d = out.data, N = out.dims[2], K = out.dims[1] - 4, cand = [];
+  for (let j = 0; j < N; j++) {
+    let best = 0, c = 0; for (let k = 0; k < K; k++) { const s = d[(4 + k) * N + j]; if (s > best) { best = s; c = k; } }
+    if (best < conf) continue;
+    const cx = d[j], cy = d[N + j], w = d[2 * N + j], h = d[3 * N + j];
+    cand.push({ c, s: best, b: [(cx - w / 2 - m.dx) / m.r, (cy - h / 2 - m.dy) / m.r, (cx + w / 2 - m.dx) / m.r, (cy + h / 2 - m.dy) / m.r] });
+  }
+  cand.sort((a, b) => b.s - a.s); const keep = [];
+  for (const p of cand) if (!keep.some((q) => q.c === p.c && iou(p.b, q.b) > IOU)) keep.push(p);
+  return keep.slice(0, 100);
+}
+
+function draw(dets, sw, sh, el) {
+  const rect = el.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  overlay.style.left = rect.left + "px"; overlay.style.top = rect.top + "px";
+  overlay.style.width = rect.width + "px"; overlay.style.height = rect.height + "px";
+  overlay.width = Math.round(rect.width * dpr); overlay.height = Math.round(rect.height * dpr);
+  const k = overlay.width / sw; octx.clearRect(0, 0, overlay.width, overlay.height);
+  const counts = [0, 0, 0]; octx.lineWidth = 3 * dpr; octx.font = `600 ${14 * dpr}px system-ui, sans-serif`; octx.textBaseline = "bottom";
+  for (const p of dets) {
+    counts[p.c]++; const [x1, y1, x2, y2] = p.b.map((v) => v * k);
+    octx.strokeStyle = COL[p.c]; octx.strokeRect(x1, y1, x2 - x1, y2 - y1);
+    const t = `${SHORT[p.c]} ${p.s.toFixed(2)}`, tw = octx.measureText(t).width + 10 * dpr, th = 20 * dpr, ty = Math.max(th, y1);
+    octx.fillStyle = COL[p.c]; octx.fillRect(x1, ty - th, tw, th); octx.fillStyle = "#fff"; octx.fillText(t, x1 + 5 * dpr, ty - 3 * dpr);
+  }
+  counts.forEach((n, i) => $("c" + i).textContent = `${SHORT[i]} ${n}`);
+}
+
+async function loop() {
+  if (!running) return;
+  if (!busy && video.readyState >= 2 && video.videoWidth) {
+    busy = true;
+    try {
+      const m = preprocess(video, video.videoWidth, video.videoHeight);
+      const res = await session.run({ [session.inputNames[0]]: m.tensor });
+      draw(postprocess(res[session.outputNames[0]], m), video.videoWidth, video.videoHeight, video);
+      const now = performance.now(); fps = 0.8 * fps + 0.2 * (1000 / (now - last)); last = now; $("fps").textContent = `${fps.toFixed(1)} fps`;
+    } catch (e) { console.error(e); }
+    busy = false;
+  }
+  requestAnimationFrame(loop);
+}
+
+async function startCamera() {
+  if (stream) stream.getTracks().forEach((t) => t.stop());
+  stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: facing }, width: { ideal: 1280 }, height: { ideal: 720 } } });
+  video.srcObject = stream; await video.play();
+  $("photo").classList.add("hidden"); video.classList.remove("hidden");
+  if (!running) { running = true; last = performance.now(); loop(); }
+}
+
+$("start").onclick = async () => {
+  $("start").disabled = true;
+  try {
+    await loadModel();
+    $("status").textContent = "Starting camera…";
+    try { await startCamera(); }
+    catch (e) { $("status").textContent = "No camera access. You can still test with a photo."; $("start").classList.add("hidden"); }
+    $("msg").classList.add("hidden"); $("hud").classList.remove("hidden"); $("bar").classList.remove("hidden");
+  } catch (e) { $("status").textContent = "Could not load the model: " + e.message; $("start").disabled = false; }
+};
+$("flip").onclick = async () => { facing = facing === "environment" ? "user" : "environment"; try { await startCamera(); } catch (e) { facing = "environment"; } };
+
+let photoDets = null;
+function redrawPhoto() { const img = $("photo"); if (photoDets && !img.classList.contains("hidden")) runPhoto(img); }
+async function runPhoto(img) {
+  const m = preprocess(img, img.naturalWidth, img.naturalHeight);
+  const res = await session.run({ [session.inputNames[0]]: m.tensor });
+  photoDets = postprocess(res[session.outputNames[0]], m); draw(photoDets, img.naturalWidth, img.naturalHeight, img); $("fps").textContent = "photo";
+}
+$("file").onchange = (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  running = false; if (stream) { stream.getTracks().forEach((t) => t.stop()); stream = null; }
+  const img = $("photo"); img.onload = () => { video.classList.add("hidden"); img.classList.remove("hidden"); runPhoto(img); };
+  img.src = URL.createObjectURL(f);
+  $("flip").onclick = async () => { $("flip").onclick = null; location.reload(); };
+};
+window.addEventListener("resize", () => { if (!running) redrawPhoto(); });
+</script>
+</body>
+</html>

@@ -62,6 +62,12 @@ python scripts/live_camera.py --conf 0.35  # lower threshold: finds more objects
 Boxes, confidence, per-class counts and FPS are drawn on the feed. Keys: `q` quits, `s` saves a snapshot, `+`/`-` change the threshold.
 Frames are processed in memory only and nothing is saved unless you press `s`.
 
+## Phone app (runs on the phone)
+
+Open **https://abdougrb-ops.github.io/BAI201-Smart-Campus-Detection/** on a phone and tap *Start camera*.
+The page (`docs/`) runs YOLOv8n in the browser with ONNX Runtime Web: the 12 MB model is downloaded once and
+the video never leaves the phone. *Photo* tests a saved picture; the slider sets the confidence threshold.
+
 ## Data sources and licences
 
 - Objects365 v2 (Shao et al., 2019). Annotations are CC BY 4.0; each photo's copyright stays with its owner. They are used here for non-commercial academic work.
