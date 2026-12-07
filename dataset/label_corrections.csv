@@ -1,0 +1,158 @@
+split,image_id,action,box_index,reason
+train,o365_00000171,drop_box,0,bar wall signs labelled whiteboard
+train,o365_00000171,drop_box,1,bar wall signs labelled whiteboard
+train,o365_00000171,drop_box,2,bar wall signs labelled whiteboard
+train,o365_00110562,drop_box,0,street A-frame signs labelled whiteboard
+train,o365_00110562,drop_box,1,street A-frame signs labelled whiteboard
+train,o365_00110562,drop_box,2,street A-frame signs labelled whiteboard
+train,o365_00110562,drop_box,3,street A-frame signs labelled whiteboard
+train,o365_00149399,drop_box,0,tiny name plaque in collage labelled whiteboard
+train,o365_00164086,drop_box,0,shop-front A-frame signs labelled whiteboard
+train,o365_00164086,drop_box,1,shop-front A-frame signs labelled whiteboard
+train,o365_00180208,drop_box,0,curtain edge labelled whiteboard
+train,o365_00190469,drop_image,,hidden-object game screenshot (cartoon extinguisher)
+train,o365_00199901,drop_box,0,deli price signs labelled whiteboard
+train,o365_00199901,drop_box,1,deli price signs labelled whiteboard
+train,o365_00203237,drop_box,0,projection screen with image labelled whiteboard
+train,o365_00209073,drop_box,0,projection screen with slide labelled whiteboard
+train,o365_00216713,drop_image,,cardboard projector boxes labelled projector
+train,o365_00292338,drop_box,0,price sign on vegetables labelled whiteboard
+train,o365_00296679,drop_box,2,shop sign and menu labelled whiteboard
+train,o365_00296679,drop_box,3,shop sign and menu labelled whiteboard
+train,o365_00341360,drop_box,0,street sign labelled whiteboard
+train,o365_00349562,drop_box,0,outdoor sign labelled whiteboard
+train,o365_00351567,drop_box,0,shop sign labelled whiteboard
+train,o365_00352867,drop_box,0,person's cap labelled fire extinguisher
+train,o365_00364803,drop_image,,shop-window chalk menu boards only
+train,o365_00401336,drop_box,0,bulletin board labelled whiteboard
+train,o365_00420769,drop_box,0,chalk menu boards labelled whiteboard
+train,o365_00420769,drop_box,1,chalk menu boards labelled whiteboard
+train,o365_00456563,drop_box,1,wall sign labelled whiteboard
+train,o365_00489158,drop_box,0,projection screen with slide labelled whiteboard
+train,o365_00514184,drop_box,0,person's head labelled fire extinguisher
+train,o365_00533589,drop_image,,restaurant menu boards only
+train,o365_00537675,drop_box,0,bedside lamp labelled projector
+train,o365_00538326,drop_image,,market chalk signs only
+train,o365_00567164,drop_image,,restaurant chalk menu only
+train,o365_00575988,drop_box,0,games console labelled projector
+train,o365_00597895,drop_image,,fruit price signs only
+train,o365_00704059,drop_box,0,price sign labelled whiteboard
+train,o365_00725870,drop_image,,price signs only
+train,o365_00736621,drop_box,0,sign on truck labelled whiteboard
+train,o365_00903205,drop_image,,shop window signs only
+train,o365_00925744,drop_box,1,wall-mounted TV labelled whiteboard
+train,o365_00943174,drop_box,0,fish-shop chalk menu labelled whiteboard
+train,o365_01058503,drop_image,,hanging sausages labelled fire extinguisher
+train,o365_01073835,drop_image,,bakery price signs only
+train,o365_01089295,drop_image,,price chalkboard only
+train,o365_01103111,drop_image,,stock-photo chalk slate on food
+train,o365_01110553,drop_box,1,cafe menu boards labelled whiteboard
+train,o365_01110553,drop_box,2,cafe menu boards labelled whiteboard
+train,o365_01110553,drop_box,3,cafe menu boards labelled whiteboard
+train,o365_01110553,drop_box,4,cafe menu boards labelled whiteboard
+train,o365_01110553,drop_box,5,cafe menu boards labelled whiteboard
+train,o365_01103285,drop_box,1,glass door labelled whiteboard
+train,o365_01152267,drop_image,,restaurant chalk sign only
+train,o365_01184420,drop_image,,price signs only
+train,o365_01213328,drop_image,,price signs only
+train,o365_01225584,drop_image,,price labels only
+train,o365_01251246,drop_image,,pool-hall sign only
+train,o365_01275559,drop_image,,A-frame sign only
+train,o365_01304533,drop_image,,chalk signs only
+train,o365_01313313,drop_image,,price chalkboard only
+train,o365_01321675,drop_image,,pub A-frame signs only
+train,o365_01346396,drop_image,,street A-frame signs only
+train,o365_01408583,drop_image,,street signs only
+train,o365_01402207,drop_box,1,people's legs labelled fire extinguisher
+train,o365_01402207,drop_box,2,people's legs labelled fire extinguisher
+train,o365_01402207,drop_box,3,people's legs labelled fire extinguisher
+train,o365_01426283,drop_box,0,chalk sign labelled whiteboard
+train,o365_01440206,drop_box,0,picture labelled whiteboard
+train,o365_01473482,drop_box,0,painted mural labelled whiteboard
+train,o365_01474659,drop_image,,table ends labelled whiteboard
+train,o365_01481650,drop_image,,chalk sign only
+train,o365_01490030,drop_box,1,windows labelled whiteboard
+train,o365_01490030,drop_box,2,windows labelled whiteboard
+train,o365_01490285,drop_image,,price signs only
+train,o365_01527204,drop_image,,restaurant signs only
+train,o365_01537677,drop_box,0,window sign labelled whiteboard
+train,o365_01509773,drop_box,0,items on door labelled whiteboard
+train,o365_01509773,drop_box,1,items on door labelled whiteboard
+train,o365_01573864,drop_image,,fish price boards only
+train,o365_01587725,drop_image,,street signs only
+train,o365_01596562,drop_image,,price signs only
+train,o365_01552825,drop_box,0,glass cabinet labelled whiteboard
+train,o365_01653229,drop_image,,price signs only
+train,o365_01691638,drop_box,0,card in vase labelled whiteboard
+train,o365_01734479,drop_image,,price sign only
+train,o365_01772844,drop_image,,price signs only
+train,o365_01820258,drop_image,,price signs only
+train,o365_01829944,drop_image,,flower-shop chalk signs only
+train,o365_01835794,drop_box,0,cafe menu boards labelled whiteboard
+train,o365_01835794,drop_box,2,cafe menu boards labelled whiteboard
+train,o365_01847639,drop_image,,market signs only
+train,o365_01818592,drop_image,,balloon labelled fire extinguisher
+train,o365_01866921,drop_image,,telephone display labelled whiteboard
+train,o365_01920963,drop_image,,shop sign only
+train,o365_01945553,drop_image,,price signs only
+train,o365_01950089,drop_image,,kiosk menu only
+train,o365_01950504,drop_image,,wall mural labelled whiteboard
+train,o365_01953226,drop_image,,chalk menu only
+val,o365_00202781,drop_image,,chef's head labelled fire extinguisher
+val,o365_00255236,drop_image,,information signs labelled whiteboard
+val,o365_00368826,drop_box,0,poster labelled whiteboard
+val,o365_00527158,drop_image,,photo labelled whiteboard
+val,o365_00618396,drop_image,,people on a cart labelled projector
+val,o365_00689893,drop_box,1,bakery price tags labelled whiteboard
+val,o365_00689893,drop_box,2,bakery price tags labelled whiteboard
+val,o365_00689893,drop_box,3,bakery price tags labelled whiteboard
+val,o365_00689893,drop_box,4,bakery price tags labelled whiteboard
+val,o365_00689893,drop_box,5,bakery price tags labelled whiteboard
+val,o365_00689893,drop_box,6,bakery price tags labelled whiteboard
+val,o365_00689893,drop_box,7,bakery price tags labelled whiteboard
+val,o365_00689893,drop_box,8,bakery price tags labelled whiteboard
+val,o365_00689893,drop_box,9,bakery price tags labelled whiteboard
+val,o365_00916026,drop_image,,price signs only
+val,o365_00984226,drop_image,,small shop sign only
+val,o365_01503918,drop_image,,TV/picture labelled whiteboard
+val,o365_01506577,drop_image,,drum kit area labelled whiteboard
+val,o365_01796612,drop_image,,hot-air balloon labelled fire extinguisher
+val,o365_01819415,drop_box,0,chairs labelled whiteboard
+val,o365_01819415,drop_box,1,chairs labelled whiteboard
+val,o365_01873155,drop_image,,price signs only
+val,o365_01881958,drop_image,,chalk menu sign only
+test,o365_00080140,drop_image,,cafe pictures and menus labelled whiteboard
+test,o365_00120010,drop_box,0,small sign labelled whiteboard
+test,o365_00213981,drop_image,,small sign labelled whiteboard
+test,o365_00186426,drop_box,0,pinboard labelled whiteboard
+test,o365_00593531,drop_image,,bottle labelled fire extinguisher
+test,o365_00639585,drop_image,,horses and carts labelled projector
+test,o365_00648205,drop_image,,tiny object on sofa labelled fire extinguisher
+test,o365_01014414,drop_image,,small kitchen sign labelled whiteboard
+test,o365_01194759,drop_image,,object on dinner table labelled fire extinguisher
+test,o365_01267184,drop_image,,price signs only
+test,o365_01556958,drop_image,,wall item beside person labelled projector
+test,o365_01575863,drop_image,,street chalk signs only
+test,o365_01776944,drop_image,,price chalkboard only
+test,o365_01785314,drop_box,1,shop-front sign labelled whiteboard
+test,o365_01823186,drop_image,,notice boards labelled whiteboard
+test,o365_01961866,drop_image,,price chalkboards only
+train,o365_00150533,drop_box,0,(top-up) window blinds labelled whiteboard
+train,o365_00387330,drop_box,0,(top-up) grey wall panel labelled whiteboard
+train,o365_00424059,drop_image,,(top-up) toys labelled whiteboard
+train,o365_00433651,drop_image,,(top-up) small laundromat object labelled whiteboard
+train,o365_01114386,drop_box,1,(top-up) projected slide labelled whiteboard
+train,o365_01180412,drop_image,,(top-up) black panel labelled whiteboard
+train,o365_01304475,drop_image,,(top-up) wall area above person labelled whiteboard
+train,o365_01420061,drop_image,,(top-up) small window labelled whiteboard
+train,o365_01518534,drop_image,,(top-up) projection screen with slide labelled whiteboard
+train,o365_01677473,drop_image,,(top-up) person beside projection labelled whiteboard
+train,o365_01696897,drop_image,,(top-up) cubicle panel labelled whiteboard
+train,o365_01704568,drop_image,,(top-up) small picture labelled whiteboard
+train,o365_01731569,drop_image,,(top-up) arm and wall labelled whiteboard
+train,o365_01776298,drop_image,,(top-up) projection screen labelled whiteboard
+train,o365_01830913,drop_image,,(top-up) notebook on bed labelled whiteboard
+train,o365_01834971,drop_image,,(top-up) chair and dark panel labelled whiteboard
+train,o365_01899272,drop_image,,(top-up) projection screen with slide labelled whiteboard
+train,o365_01937624,drop_image,,(top-up) outdoor signs labelled whiteboard
+train,o365_01970547,drop_image,,(top-up) mural behind person labelled whiteboard

@@ -1,0 +1,28 @@
+photo,object_in_photo,detections,verdict,note
+campus_01_extinguisher.jpg,fire_extinguisher,fire_extinguisher 0.66,missed+FP,front extinguisher missed; small box on the cut-off edge of a second one
+campus_02_extinguisher.jpg,fire_extinguisher,none,missed,"close-up, extinguisher fills the frame"
+campus_03_extinguisher.jpg,fire_extinguisher,none,missed,red and black CO2 extinguishers in a cabinet with a hose reel
+campus_04_extinguisher.jpg,fire_extinguisher,none,missed,"red and black CO2 extinguishers, partly cut off"
+campus_05_extinguisher.jpg,fire_extinguisher,none,missed,close-up in cabinet
+campus_06_extinguisher.jpg,fire_extinguisher,fire_extinguisher 0.79,correct,slim extinguisher found; partly visible one on the left missed
+campus_07_whiteboard.jpg,whiteboard,whiteboard 0.72,correct,whiteboard
+campus_08_whiteboard.jpg,whiteboard,whiteboard 0.94,correct,whiteboard
+campus_09_projector.jpg,projector,none,missed,ceiling projector seen from directly below
+campus_10_projector.jpg,projector,none,missed,ceiling projector seen from directly below
+campus_11_projector.jpg,projector,none,missed,"ceiling projector, close-up from below"
+campus_12_projector.jpg,projector,projector 0.70,missed+FP,projector missed; a small wall-mounted device labelled projector
+campus_13_extinguisher.jpg,fire_extinguisher,fire_extinguisher 0.92,correct,front extinguisher found; CO2 extinguisher behind it missed
+campus_14_extinguisher.jpg,fire_extinguisher,fire_extinguisher 0.85,correct,front extinguisher found; CO2 extinguisher behind it missed
+campus_15_projector.jpg,projector,none,missed,pole-mounted projector against a dark ceiling
+campus_16_projector.jpg,projector,none,missed,close-up of projector from below
+campus_17_projector.jpg,projector,none,missed,back of projector with cables
+campus_18_projector.jpg,projector,none,missed,projector against a dark open ceiling
+campus_20_whiteboard.jpg,whiteboard,none,missed,"whiteboard at a steep angle, projection overlapping"
+campus_22_projector.jpg,projector,none,missed,ceiling projector from below
+campus_23_projector.jpg,projector,none,missed,ceiling projector from directly below
+campus_24_projector.jpg,projector,whiteboard 0.60,missed+FP,projector missed; white ceiling tiles labelled whiteboard
+campus_25_projector.jpg,projector,whiteboard 0.60,missed+FP,projector missed; white ceiling tiles labelled whiteboard
+campus_26_projector.jpg,projector,none,missed,ceiling projector from below
+campus_27_extinguisher.jpg,fire_extinguisher,fire_extinguisher 0.86; fire_extinguisher 0.59,correct+FP,extinguisher found; extra box on a small red valve
+campus_28_extinguisher.jpg,fire_extinguisher,none,missed,extinguisher next to a hose reel in a red cabinet
+campus_29_whiteboard.jpg,whiteboard,whiteboard 0.64,correct,whiteboard

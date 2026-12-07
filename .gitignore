@@ -1,0 +1,14 @@
+# archived earlier version (laptop/bookshelf/desk theme) and raw downloads
+_old_library_version/
+data/
+dataset/_all/
+# re-downloadable / generated
+report/node_modules/
+report/BAI201_Technical_Report_preview.pdf
+yolov8n.pt
+yolov8s.pt
+runs/*/weights/
+*.cache
+__pycache__/
+~$*
+_removed_campus_photos/

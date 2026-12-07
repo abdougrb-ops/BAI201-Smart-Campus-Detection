@@ -1,0 +1,8 @@
+path: ./dataset
+train: train/images
+val: val/images
+test: test/images
+names:
+  0: fire_extinguisher
+  1: whiteboard
+  2: projector

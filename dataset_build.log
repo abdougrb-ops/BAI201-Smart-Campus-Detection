@@ -1,0 +1,50 @@
+candidate images: 2608
+selected 824 images; instances: {'projector': 420, 'whiteboard': 421, 'fire_extinguisher': 420}
+fetched 0 / 824
+fetched 50 / 824
+fetched 100 / 824
+fetched 150 / 824
+fetched 200 / 824
+fetched 250 / 824
+fetched 300 / 824
+fetched 350 / 824
+fetched 400 / 824
+fetched 450 / 824
+fetched 500 / 824
+fetched 550 / 824
+fetched 600 / 824
+fetched 650 / 824
+fetched 700 / 824
+fetched 750 / 824
+fetched 800 / 824
+downloaded 824
+near-duplicate removed o365_01134059
+near-duplicate removed o365_00930556
+near-duplicate removed o365_01752569
+near-duplicate removed o365_01742275
+near-duplicate removed o365_00052901
+near-duplicate removed o365_00738071
+near-duplicate removed o365_00158351
+near-duplicate removed o365_00179999
+near-duplicate removed o365_00389296
+near-duplicate removed o365_00699812
+{
+ "train": {
+  "n": 565,
+  "projector": 287,
+  "whiteboard": 291,
+  "fire_extinguisher": 292
+ },
+ "val": {
+  "n": 132,
+  "projector": 62,
+  "whiteboard": 63,
+  "fire_extinguisher": 63
+ },
+ "test": {
+  "n": 117,
+  "projector": 62,
+  "whiteboard": 63,
+  "fire_extinguisher": 64
+ }
+}

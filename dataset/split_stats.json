@@ -1,0 +1,41 @@
+{
+  "train": {
+    "n_images": 615,
+    "images": {
+      "whiteboard": 185,
+      "fire_extinguisher": 216,
+      "projector": 243
+    },
+    "instances": {
+      "whiteboard": 241,
+      "fire_extinguisher": 283,
+      "projector": 280
+    }
+  },
+  "val": {
+    "n_images": 138,
+    "images": {
+      "projector": 54,
+      "fire_extinguisher": 54,
+      "whiteboard": 46
+    },
+    "instances": {
+      "projector": 61,
+      "fire_extinguisher": 61,
+      "whiteboard": 57
+    }
+  },
+  "test": {
+    "n_images": 127,
+    "images": {
+      "fire_extinguisher": 45,
+      "whiteboard": 44,
+      "projector": 54
+    },
+    "instances": {
+      "fire_extinguisher": 62,
+      "whiteboard": 57,
+      "projector": 57
+    }
+  }
+}

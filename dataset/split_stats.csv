@@ -1,0 +1,13 @@
+class,split,images,instances
+fire_extinguisher,train,216,283
+fire_extinguisher,val,54,61
+fire_extinguisher,test,45,62
+whiteboard,train,185,241
+whiteboard,val,46,57
+whiteboard,test,44,57
+projector,train,243,280
+projector,val,54,61
+projector,test,54,57
+ALL,train,615,804
+ALL,val,138,179
+ALL,test,127,176

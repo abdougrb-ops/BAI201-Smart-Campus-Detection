@@ -1,0 +1,13 @@
+photo,class,confidence,x1,y1,x2,y2
+campus_01_extinguisher.jpg,fire_extinguisher,0.657,0,915,67,1180
+campus_06_extinguisher.jpg,fire_extinguisher,0.787,515,745,1417,2669
+campus_07_whiteboard.jpg,whiteboard,0.725,473,324,3436,1798
+campus_08_whiteboard.jpg,whiteboard,0.943,1100,333,3364,1770
+campus_12_projector.jpg,projector,0.703,1415,2887,1871,3072
+campus_13_extinguisher.jpg,fire_extinguisher,0.923,435,1490,1125,3118
+campus_14_extinguisher.jpg,fire_extinguisher,0.852,400,1786,1140,3112
+campus_24_projector.jpg,whiteboard,0.605,9,576,2237,1759
+campus_25_projector.jpg,whiteboard,0.597,0,712,2245,1846
+campus_27_extinguisher.jpg,fire_extinguisher,0.865,767,1868,1446,3159
+campus_27_extinguisher.jpg,fire_extinguisher,0.59,229,1126,365,1579
+campus_29_whiteboard.jpg,whiteboard,0.642,723,164,2990,2125
