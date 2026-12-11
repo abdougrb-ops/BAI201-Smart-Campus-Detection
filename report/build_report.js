@@ -91,7 +91,8 @@ T.confusion_matrix_at_conf.forEach((r, i) => cmRows.push([cmL[i], ...r.map((x) =
 const children = [];
 // title page
 children.push(
-  new Paragraph({ spacing: { before: 1400, after: 200 }, alignment: AlignmentType.CENTER, children: [run("Canadian University Dubai", { size: 28 })] }),
+  new Paragraph({ spacing: { before: 600, after: 300 }, alignment: AlignmentType.CENTER,
+    children: [new ImageRun({ type: "png", data: fs.readFileSync(path.join(__dirname, "cud_logo.png")), transformation: { width: 170, height: 170 }, altText: { title: "CUD logo", description: "Canadian University Dubai logo", name: "cud_logo" } })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 600 }, children: [run("BAI 201 – Introduction to Artificial Intelligence", { size: 28 })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 200 }, children: [run("Computer Vision Object Detection", { size: 40, bold: true })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 200 }, children: [run("AI-Based Smart Campus Detection System", { size: 32 })] }),
