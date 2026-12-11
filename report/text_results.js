@@ -77,7 +77,7 @@ module.exports = {
   ],
 
   conclusion: [
-    `This project built a complete detection pipeline for campus infrastructure: Objects365 data with a full, logged label audit, a leak-free per-class 70/15/15 split, two fine-tuned YOLOv8 sizes, model and threshold selection on the development set, one final test evaluation and a check on our own campus photos.`,
-    `The final ${nm(ch)} model reaches mAP@0.5 = ${f(T.mAP50)} and mAP@0.5:0.95 = ${f(T.mAP50_95)} on the test set, with high precision (${f(T.precision)}) but moderate recall (${f(T.recall)}), and is most reliable for fire extinguishers and whiteboards. On our campus it found most whiteboards, fewer than half of the extinguishers and no projectors in close-up photos, which we traced to object scale and viewpoint. With a few hundred labelled campus images and GPU training at a higher resolution, it could support fire-safety audits and a per-room equipment inventory while identifying no one.`,
+    `We built a full detection pipeline for campus infrastructure, from a checked Objects365 dataset and a leak-free 70/15/15 split to a tuned YOLOv8 model tested once and on our own campus photos.`,
+    `The final ${nm(ch)} model reaches mAP@0.5 = ${f(T.mAP50)} and mAP@0.5:0.95 = ${f(T.mAP50_95)} on the test set, with high precision (${f(T.precision)}) but moderate recall (${f(T.recall)}), and is most reliable for fire extinguishers and whiteboards. On our campus it found most whiteboards, fewer than half of the extinguishers and no projectors in close-up photos, which we traced to object scale and viewpoint. With labelled campus images and GPU training, it could support fire-safety audits and room equipment checks without identifying anyone.`,
   ],
 };

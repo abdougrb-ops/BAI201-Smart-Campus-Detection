@@ -41,6 +41,7 @@ module.exports = {
   references: [
     "Floridi, L., & Cowls, J. (2019). A unified framework of five principles for AI in society. *Harvard Data Science Review, 1*(1). https://doi.org/10.1162/99608f92.8cd550d1",
     "Gebru, T., Morgenstern, J., Vecchione, B., Vaughan, J. W., Wallach, H., Daumé III, H., & Crawford, K. (2021). Datasheets for datasets. *Communications of the ACM, 64*(12), 86–92. https://doi.org/10.1145/3458723",
+    "General Command of Civil Defence. (2018). *UAE fire and life safety code of practice*. Ministry of Interior, United Arab Emirates.",
     "hieupth. (2024). *Objects365 (384)* [Data set]. Hugging Face. https://huggingface.co/datasets/hieupth/objects365_384_squared",
     "Jobin, A., Ienca, M., & Vayena, E. (2019). The global landscape of AI ethics guidelines. *Nature Machine Intelligence, 1*(9), 389–399. https://doi.org/10.1038/s42256-019-0088-2",
     "Jocher, G., Chaurasia, A., & Qiu, J. (2023). *Ultralytics YOLOv8* (Version 8.0.0) [Computer software]. https://github.com/ultralytics/ultralytics",
@@ -55,6 +56,7 @@ module.exports = {
     "Ren, S., He, K., Girshick, R., & Sun, J. (2017). Faster R-CNN: Towards real-time object detection with region proposal networks. *IEEE Transactions on Pattern Analysis and Machine Intelligence, 39*(6), 1137–1149. https://doi.org/10.1109/TPAMI.2016.2577031",
     "Shao, S., Li, Z., Zhang, T., Peng, C., Yu, G., Zhang, X., Li, J., & Sun, J. (2019). Objects365: A large-scale, high-quality dataset for object detection. In *Proceedings of the IEEE/CVF International Conference on Computer Vision* (pp. 8430–8439). https://doi.org/10.1109/ICCV.2019.00852",
     "Shorten, C., & Khoshgoftaar, T. M. (2019). A survey on image data augmentation for deep learning. *Journal of Big Data, 6*, Article 60. https://doi.org/10.1186/s40537-019-0197-0",
+    "Ultralytics. (n.d.). *Quick start guide: NVIDIA Jetson with Ultralytics YOLO*. Retrieved December 11, 2026, from https://docs.ultralytics.com/guides/nvidia-jetson/",
     "United Arab Emirates. (2021). *Federal Decree-Law No. 45 of 2021 regarding the protection of personal data*. https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws",
   ],
   appendix: [

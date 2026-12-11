@@ -24,7 +24,8 @@ function para(text, o = {}) {
 }
 const bullet = (t) => new Paragraph({ numbering: { reference: "bul", level: 0 }, spacing: { after: 80, line: 290 },
   children: String(t).replace(/^• /, "").split(/(\*\*[^*]+\*\*)/).filter(Boolean).map((s) => s.startsWith("**") ? run(s.slice(2, -2), { bold: true }) : run(s)) });
-const body = (arr) => arr.map((t) => t.startsWith("• ") ? bullet(t) : para(t));
+const body = (arr, o = {}) => arr.map((t) => t.startsWith("• ") ? bullet(t) : para(t, o));
+const LEFT = { alignment: AlignmentType.LEFT };
 const lead = ([h, t]) => new Paragraph({ spacing: { after: 140, line: 300 }, alignment: AlignmentType.JUSTIFIED, children: [run(h + " ", { bold: true }), run(t)] });
 const h1 = (t, newPage = false) => new Paragraph({ heading: HeadingLevel.HEADING_1, pageBreakBefore: newPage, children: [new TextRun(t)] });
 const h2 = (t) => new Paragraph({ heading: HeadingLevel.HEADING_2, children: [new TextRun(t)] });
@@ -153,7 +154,7 @@ children.push(...img(R("test_BoxPR_curve.png"), 3.8, "Precision–recall curves 
 children.push(...body(D.cmText));
 const appendixB = [];
 const rev_n = fs.existsSync(R("campus_review.csv")) ? fs.readFileSync(R("campus_review.csv"), "utf8").split(/\r?\n/).filter((l) => l.trim()).length - 1 : 0;
-children.push(h2("5.4 Unseen campus-image check"), ...body(D.campusText));
+children.push(h2("5.4 Unseen campus-image check"), ...body(D.campusText, LEFT));
 if (fs.existsSync(R("campus_review.csv"))) {
   const rows = [["#", "Object in photo", "Model output (conf.)", "Verdict", "Note"]];
   fs.readFileSync(R("campus_review.csv"), "utf8").trim().split(/\r?\n/).slice(1).forEach((l) => {
@@ -177,7 +178,7 @@ children.push(h1("10. References", true));
 for (const r of D.references) children.push(new Paragraph({ spacing: { after: 120, line: 280 }, indent: { left: 720, hanging: 720 },
   children: r.split(/(\*[^*]+\*)/).filter(Boolean).map((s) => s.startsWith("*") ? run(s.slice(1, -1), { italics: true }) : run(s)) }));
 // appendix
-children.push(h1("Appendix A. Deliverables and code repository", true), ...body(D.appendix));
+children.push(h1("Appendix A. Deliverables and code repository", true), ...body(D.appendix, LEFT));
 children.push(h1("Appendix B. Additional results", true));
 for (const k of Object.keys(dev).filter((k) => k !== chosen)) children.push(...img(R(`loss_${k}.png`), 6.5, `${k.replace("_campus", "")} (not chosen): training and validation (development-set) box, classification and DFL losses per epoch.`));
 children.push(...appendixB);
